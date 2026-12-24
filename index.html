@@ -124,6 +124,35 @@ html{scroll-padding-top:70px}
 .footer p{font-size:11px}
 .whatsapp-float{min-width:150px;min-height:58px;height:58px}
 }
+
+/* Galería con carrusel táctil y edición desde gallery.json */
+.gallery-carousel{position:relative}
+.carousel-stage{position:relative;border-radius:18px;overflow:hidden;background:#d9ddd4;box-shadow:0 14px 38px #102d3914}
+.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.carousel-track::-webkit-scrollbar,.carousel-thumbs::-webkit-scrollbar{display:none}
+.carousel-slide{flex:0 0 100%;min-width:0;aspect-ratio:16/9;max-height:540px;position:relative;scroll-snap-align:start;scroll-snap-stop:always;margin:0;background:#d9ddd4}
+.carousel-slide img{width:100%;height:100%;display:block;object-fit:cover}
+.carousel-slide figcaption{position:absolute;inset:auto 0 0;padding:65px 28px 24px;background:linear-gradient(transparent,#102d39c9);color:white;display:flex;align-items:end;justify-content:space-between;gap:12px;pointer-events:none}
+.carousel-slide figcaption strong{font:500 clamp(23px,3vw,34px)/1.12 var(--serif);text-shadow:0 1px 8px #102d3960}
+.carousel-slide figcaption span{font-size:13px;font-weight:600;letter-spacing:.6px}
+.carousel-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:50px;height:50px;border:1px solid #ffffff8a;border-radius:50%;background:#102d3960;backdrop-filter:blur(8px);color:white;display:grid;place-items:center;cursor:pointer;transition:background .2s;box-shadow:0 2px 12px #102d3926}
+.carousel-arrow:hover{background:#102d39cc}.carousel-arrow svg{width:23px;height:23px}
+.carousel-prev{left:18px}.carousel-next{right:18px}
+.carousel-bottom{display:flex;gap:20px;align-items:center;margin-top:16px}
+.carousel-thumbs{position:relative;display:flex;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;gap:9px;padding:3px}
+.carousel-thumb{padding:0;border:2px solid transparent;flex:0 0 clamp(72px,10vw,114px);aspect-ratio:1.45;border-radius:9px;overflow:hidden;background:#d9ddd4;cursor:pointer;opacity:.69;transition:opacity .2s,border-color .2s;outline-offset:2px}
+.carousel-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.carousel-thumb[aria-current="true"]{opacity:1;border-color:var(--clay)}.carousel-thumb:hover{opacity:1}
+.carousel-tools{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.carousel-count{color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.carousel-play{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid #b0bdb4;border-radius:50%;color:var(--navy);cursor:pointer}
+.carousel-play:hover{background:#e8ebe2}.carousel-play svg{height:19px;width:19px}
+.gallery-carousel button:disabled{display:none}
+.carousel-track:focus-visible{outline-offset:-4px}
+.carousel-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){.carousel-stage{border-radius:12px}.carousel-slide{aspect-ratio:4/3}.carousel-slide figcaption{padding:52px 15px 15px}.carousel-slide figcaption strong{font-size:23px}.carousel-slide figcaption span{font-size:11px}.carousel-arrow{height:43px;width:43px}.carousel-prev{left:9px}.carousel-next{right:9px}.carousel-bottom{gap:8px;margin-top:12px}.carousel-thumbs{gap:6px}.carousel-thumb{flex-basis:70px;border-radius:7px}.carousel-tools{gap:7px}.carousel-count{font-size:12px}.carousel-play{width:38px;height:38px}.gallery-head>p{line-height:1.65}}
+@media(prefers-reduced-motion:reduce){.carousel-track,.carousel-thumbs{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -183,11 +212,22 @@ html{scroll-padding-top:70px}
 
     <section class="gallery section" id="galeria">
       <div class="gallery-head"><div><div class="section-kicker"><span>04</span><span class="kicker-rule"></span><span>UNA MIRADA AL COMPLEJO</span></div><h2>Un poco de<br><em>Río Azul.</em></h2></div><p>Las fotos son del propio complejo. El paisaje cambia con la luz, la estación y el momento del día.</p></div>
-      <div class="gallery-grid">
-        <figure class="gallery-main"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto3.jpg" alt="Foto 3 de la galería oficial de Cabañas Río Azul" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>VALLE GRANDE</span><span>01</span></figcaption></figure>
-        <figure><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto4.jpg" alt="Foto 4 de la galería oficial de Cabañas Río Azul" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>EL COMPLEJO</span><span>02</span></figcaption></figure>
-        <figure><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto5.jpg" alt="Foto 5 de la galería oficial de Cabañas Río Azul" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>UN RINCÓN PARA DESCANSAR</span><span>03</span></figcaption></figure>
-        <figure><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto6.jpg" alt="Foto 6 de la galería oficial de Cabañas Río Azul" loading="lazy" referrerpolicy="no-referrer"><figcaption><span>RÍO AZUL</span><span>04</span></figcaption></figure>
+      <div class="gallery-carousel" id="rio-carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos de Cabañas Río Azul">
+        <div class="carousel-stage">
+          <div class="carousel-track" id="carousel-track" tabindex="0" aria-label="Fotos. Usá las flechas del teclado o deslizá."><figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 6"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto1.jpg" alt="Piscina de Cabañas Río Azul junto al paisaje de Valle Grande" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><strong>Piscina y paisaje</strong><span>01 / 06</span></figcaption></figure>
+<figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto2.jpg" alt="Espacio exterior de Cabañas Río Azul" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><strong>Espacios al aire libre</strong><span>02 / 06</span></figcaption></figure>
+<figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto3.jpg" alt="Baño de las cabañas" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><strong>Comodidades</strong><span>03 / 06</span></figcaption></figure>
+<figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto4.jpg" alt="Foto 4 de la galería oficial de Cabañas Río Azul" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><strong>El complejo</strong><span>04 / 06</span></figcaption></figure>
+<figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto5.jpg" alt="Foto 5 de la galería oficial de Cabañas Río Azul" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><strong>Un rincón para descansar</strong><span>05 / 06</span></figcaption></figure>
+<figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6"><img src="https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto6.jpg" alt="Foto 6 de la galería oficial de Cabañas Río Azul" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><strong>Río Azul</strong><span>06 / 06</span></figcaption></figure></div>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Foto anterior" aria-controls="carousel-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Siguiente foto" aria-controls="carousel-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="carousel-bottom">
+          <div class="carousel-thumbs" aria-label="Elegir una foto"></div>
+          <div class="carousel-tools"><span class="carousel-count" aria-hidden="true">01 / 06</span><button class="carousel-play" type="button" aria-label="Reproducir automáticamente" title="Reproducir automáticamente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+        </div>
+        <span class="carousel-status" aria-live="polite"></span>
       </div>
       <a class="gallery-link" href="https://www.cabanasrioazul.com.ar/#portfolio" target="_blank" rel="noopener">Ver la galería completa <span aria-hidden="true">↗</span></a>
     </section>
@@ -217,6 +257,141 @@ menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   toggle.setAttribute('aria-label', 'Abrir menú');
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+
+(() => {
+  const root = document.querySelector('#rio-carousel');
+  if (!root) return;
+  const track = root.querySelector('.carousel-track');
+  const thumbRow = root.querySelector('.carousel-thumbs');
+  const count = root.querySelector('.carousel-count');
+  const status = root.querySelector('.carousel-status');
+  const prev = root.querySelector('.carousel-prev');
+  const next = root.querySelector('.carousel-next');
+  const play = root.querySelector('.carousel-play');
+  let images = Array.from(track.querySelectorAll('figure')).map(figure => ({
+    src: figure.querySelector('img').getAttribute('src'),
+    alt: figure.querySelector('img').alt,
+    title: figure.querySelector('strong').textContent
+  }));
+  let active = 0, timer = null, scrollFrame = 0, target = null, targetTimer = 0;
+  const number = n => String(n).padStart(2, '0');
+  const safePhoto = value => {
+    if (typeof value !== 'string' || !value.trim()) return false;
+    try {
+      const url = new URL(value, location.href);
+      return url.protocol === 'https:' || (url.origin === location.origin && !value.startsWith('//') && ['http:', 'https:', 'file:'].includes(url.protocol));
+    } catch { return false; }
+  };
+  function imageElement(item, thumbnail) {
+    const image = document.createElement('img');
+    image.src = item.src;
+    image.alt = thumbnail ? '' : item.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.referrerPolicy = 'no-referrer';
+    return image;
+  }
+  function render() {
+    track.replaceChildren();
+    thumbRow.replaceChildren();
+    images.forEach((item, i) => {
+      const slide = document.createElement('figure');
+      slide.className = 'carousel-slide';
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'diapositiva');
+      slide.setAttribute('aria-label', (i + 1) + ' de ' + images.length);
+      const caption = document.createElement('figcaption');
+      const title = document.createElement('strong');
+      title.textContent = item.title;
+      const position = document.createElement('span');
+      position.textContent = number(i + 1) + ' / ' + number(images.length);
+      caption.append(title, position);
+      slide.append(imageElement(item, false), caption);
+      track.append(slide);
+      const thumbnail = document.createElement('button');
+      thumbnail.className = 'carousel-thumb';
+      thumbnail.type = 'button';
+      thumbnail.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ': ' + item.title);
+      thumbnail.append(imageElement(item, true));
+      thumbnail.addEventListener('click', () => { pause(); go(i); });
+      thumbRow.append(thumbnail);
+    });
+    prev.disabled = next.disabled = play.disabled = images.length < 2;
+    track.scrollTo({left: 0, behavior:'instant'});
+    active = 0;
+    update(0);
+  }
+  function update(i) {
+    if (i < 0 || i >= images.length) return;
+    const changed = active !== i;
+    active = i;
+    Array.from(thumbRow.children).forEach((button, k) => {
+      button.setAttribute('aria-current', String(i === k));
+    });
+    count.textContent = number(i + 1) + ' / ' + number(images.length);
+    if (changed || !status.textContent) status.textContent = 'Foto ' + (i + 1) + ' de ' + images.length + ': ' + images[i].title;
+    const thumb = thumbRow.children[i];
+    if (thumb && (thumb.offsetLeft < thumbRow.scrollLeft || thumb.offsetLeft + thumb.offsetWidth > thumbRow.scrollLeft + thumbRow.clientWidth)) {
+      thumbRow.scrollTo({left: thumb.offsetLeft - (thumbRow.clientWidth - thumb.offsetWidth) / 2, behavior:'smooth'});
+    }
+  }
+  function go(i) {
+    if (!images.length) return;
+    const index = (i + images.length) % images.length;
+    const slide = track.children[index];
+    if (!slide) return;
+    target = index;
+    clearTimeout(targetTimer);
+    update(index);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({left: index * track.clientWidth, behavior: reduced ? 'instant' : 'smooth'});
+    targetTimer = setTimeout(() => { target = null; update(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); }, 850);
+  }
+  track.addEventListener('scroll', () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const index = Math.max(0, Math.min(images.length - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      if (target === null || index === target) update(index);
+    });
+  }, {passive:true});
+  track.addEventListener('pointerdown', () => { pause(); target = null; clearTimeout(targetTimer); });
+  track.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault(); pause();
+    go(e.key === 'Home' ? 0 : e.key === 'End' ? images.length - 1 : active + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+  prev.addEventListener('click', () => { pause(); go(active - 1); });
+  next.addEventListener('click', () => { pause(); go(active + 1); });
+  function pause() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    play.setAttribute('aria-label','Reproducir automáticamente');
+    play.title = 'Reproducir automáticamente';
+    play.querySelector('path').setAttribute('d','M8 5v14l11-7z');
+    status.setAttribute('aria-live','polite');
+  }
+  play.addEventListener('click', () => {
+    if (timer) { pause(); return; }
+    if (images.length < 2) return;
+    timer = setInterval(() => go(active + 1), 5000);
+    play.setAttribute('aria-label','Pausar reproducción');
+    play.title = 'Pausar reproducción';
+    play.querySelector('path').setAttribute('d','M7 5h4v14H7zm6 0h4v14h-4z');
+    status.setAttribute('aria-live','off');
+  });
+  document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); });
+  window.addEventListener('resize', () => track.scrollTo({left:active * track.clientWidth,behavior:'instant'}));
+  render();
+  if (location.protocol !== 'file:') fetch('./gallery.json', {cache:'no-cache'})
+    .then(response => { if (!response.ok) throw new Error('Galería no disponible'); return response.json(); })
+    .then(data => {
+      if (!Array.isArray(data.images)) return;
+      const valid = data.images.filter(item => item && safePhoto(item.src) && typeof item.title === 'string' && typeof item.alt === 'string');
+      if (valid.length && JSON.stringify(valid) !== JSON.stringify(images)) { pause(); images = valid; render(); }
+    }).catch(() => {});
+})();
 
 </script>
 </body>
