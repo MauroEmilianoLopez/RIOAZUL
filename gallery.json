@@ -1,34 +1,29 @@
 {
   "images": [
     {
-      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto1.jpg",
-      "title": "Piscina y paisaje",
-      "alt": "Piscina de Cabañas Río Azul junto al paisaje de Valle Grande"
+      "src": "./assets/rio-azul-ficha.png",
+      "title": "Cabañas Río Azul 2 · ficha turística",
+      "alt": "Imagen institucional de Cabañas Río Azul 2 publicada en San Rafael Turismo"
     },
     {
-      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto2.jpg",
-      "title": "Espacios al aire libre",
-      "alt": "Espacio exterior de Cabañas Río Azul"
+      "src": "./assets/valle-grande.jpg",
+      "title": "El Submarino · paisaje de Valle Grande",
+      "alt": "Embalse de Valle Grande y formación rocosa El Submarino"
     },
     {
-      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto3.jpg",
-      "title": "Comodidades",
-      "alt": "Baño de las cabañas"
+      "src": "./assets/valle-catamaran.png",
+      "title": "Catamarán · actividades en el valle",
+      "alt": "Catamarán en las aguas de Valle Grande rodeado de montañas"
     },
     {
-      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto4.jpg",
-      "title": "El complejo",
-      "alt": "Foto 4 de la galería oficial de Cabañas Río Azul"
+      "src": "./assets/valle-kayak.png",
+      "title": "Kayak · actividades en el valle",
+      "alt": "Dos personas en kayak en el embalse de Valle Grande"
     },
     {
-      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto5.jpg",
-      "title": "Un rincón para descansar",
-      "alt": "Foto 5 de la galería oficial de Cabañas Río Azul"
-    },
-    {
-      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto6.jpg",
-      "title": "Río Azul",
-      "alt": "Foto 6 de la galería oficial de Cabañas Río Azul"
+      "src": "./assets/valle-lancha.png",
+      "title": "Paseos en lancha · actividades en el valle",
+      "alt": "Paseo en lancha por el embalse de Valle Grande"
     }
   ]
 }

@@ -12,8 +12,11 @@ Sitio estático de muestra para las cabañas de Ruta 173 km 33, Valle Grande, Sa
 - Para publicar, reemplazá el contenido de `gallery.json` desde GitHub. Vercel desplegará la configuración actualizada.
 - Las imágenes iniciales están incluidas como respaldo en `index.html` para que la galería también se vea sin conexión al archivo de configuración al abrir el HTML localmente.
 
+## Fotografías
+Las imágenes están alojadas en `assets/` para que no dependan del dominio anterior ni de un proxy remoto. La única foto identificada del complejo es la imagen de [la ficha municipal de Cabañas Río Azul 2](https://sanrafaelturismo.gov.ar/servicio/565-caba-as-r-o-azul-2--2-estrellas-valle-grande). Las otras cuatro imágenes corresponden a [Valle Grande y sus actividades](https://www.sanrafaelturismo.gov.ar/destino/valle-grande) y están rotuladas como fotos del destino. Confirmar autorización de uso y reemplazar por fotos actuales del complejo antes de convertir la demo en su sitio definitivo.
+
 ## Abrir
-Abrir index.html directamente en Chrome o cualquier navegador.
+Abrir index.html directamente en Chrome o cualquier navegador, manteniendo la carpeta assets junto al archivo.
 
 ## Publicar en Vercel
 Importar el repositorio de GitHub como proyecto estático, sin comando de build y con la raíz del proyecto como directorio de salida.
