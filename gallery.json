@@ -1,0 +1,34 @@
+{
+  "images": [
+    {
+      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto1.jpg",
+      "title": "Piscina y paisaje",
+      "alt": "Piscina de Cabañas Río Azul junto al paisaje de Valle Grande"
+    },
+    {
+      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto2.jpg",
+      "title": "Espacios al aire libre",
+      "alt": "Espacio exterior de Cabañas Río Azul"
+    },
+    {
+      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto3.jpg",
+      "title": "Comodidades",
+      "alt": "Baño de las cabañas"
+    },
+    {
+      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto4.jpg",
+      "title": "El complejo",
+      "alt": "Foto 4 de la galería oficial de Cabañas Río Azul"
+    },
+    {
+      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto5.jpg",
+      "title": "Un rincón para descansar",
+      "alt": "Foto 5 de la galería oficial de Cabañas Río Azul"
+    },
+    {
+      "src": "https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto6.jpg",
+      "title": "Río Azul",
+      "alt": "Foto 6 de la galería oficial de Cabañas Río Azul"
+    }
+  ]
+}
