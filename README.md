@@ -6,6 +6,12 @@ Sitio estático de muestra para las cabañas de Ruta 173 km 33, Valle Grande, Sa
 - styles.css: estilos editables; el HTML también los incluye para que se pueda abrir solo.
 - script.js: menú desplegable y año del pie.
 
+## Galería editable
+- `gallery.json`: fotos del carrusel, títulos, texto alternativo y orden.
+- `editor.html`: editor visual para preparar cambios, reordenar fotos, importar y descargar JSON. Guarda borradores localmente; no es un panel autenticado y no publica directamente.
+- Para publicar, reemplazá el contenido de `gallery.json` desde GitHub. Vercel desplegará la configuración actualizada.
+- Las imágenes iniciales están incluidas como respaldo en `index.html` para que la galería también se vea sin conexión al archivo de configuración al abrir el HTML localmente.
+
 ## Abrir
 Abrir index.html directamente en Chrome o cualquier navegador.
 
