@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Editor de galería · Río Azul</title>
+<style>
+:root{color-scheme:light;--navy:#102d39;--paper:#fbfaf6;--muted:#62716d;--clay:#b87758;--line:#d9ded6;--teal:#3d7472}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 system-ui,sans-serif}a{color:inherit}header{border-bottom:1px solid var(--line);padding:20px max(5vw,calc((100vw - 1040px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-family:Georgia,serif;font-size:24px}main{width:min(92%,1040px);margin:35px auto 60px}h1{font:600 clamp(32px,5vw,48px)/1.05 Georgia,serif;margin:0 0 12px}p{color:var(--muted);margin:0 0 12px}.notice{background:#eef1e9;border:1px solid var(--line);padding:14px 16px;border-radius:12px;margin:22px 0;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}button,.button{border:1px solid #adc0b7;color:var(--navy);background:white;border-radius:8px;font:600 14px system-ui,sans-serif;min-height:43px;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;text-decoration:none;cursor:pointer;gap:6px}button:hover,.button:hover{background:#eaf0e8}button.primary,.button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}button:disabled{opacity:.4;cursor:not-allowed}.item{display:grid;grid-template-columns:minmax(160px,235px) 1fr;gap:20px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:13px;margin:12px 0}.item figure{margin:0;aspect-ratio:16/10;background:#e3e6de;overflow:hidden;border-radius:8px;position:relative}.item img{width:100%;height:100%;object-fit:cover;display:block}.item img[hidden]{display:none}.placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:14px;color:var(--muted);font-size:14px;text-align:center}.placeholder[hidden]{display:none}.fields{display:grid;gap:10px}.field label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:4px}input{font:inherit;color:var(--navy);width:100%;padding:10px 11px;border:1px solid #bbc7bf;border-radius:7px;min-height:42px}.itembar{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:2px}.itembar .order{display:flex;gap:6px}.itembar button{min-height:36px;padding:7px 10px;font-size:13px}.delete{color:#a04438}#message{min-height:24px;font-size:14px;color:var(--teal);margin:10px 0}#message.error{color:#a04438}.publish{margin-top:28px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#f2f3ed}.publish h2{font:600 23px Georgia,serif;margin:0 0 10px}.publish ol{padding-left:22px;color:var(--muted);margin:12px 0}.publish li{margin:6px 0}.publish .actions{margin-bottom:0}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}@media(max-width:620px){header strong{font-size:20px}header a{font-size:13px}.item{grid-template-columns:1fr;gap:13px;padding:12px}.item figure{aspect-ratio:16/9}.actions{gap:7px}button,.button{font-size:13px;padding:10px 12px}main{margin-top:26px}}
+</style>
+</head>
+<body>
+<header><strong>Río Azul · Galería</strong><a href="./#galeria">Ver la web publicada</a></header>
+<main>
+<h1>Editá las fotos de la galería.</h1>
+<p>Agregá, reemplazá o reordená las imágenes. Prepará los cambios y publicalos con tu cuenta de GitHub.</p>
+<div class="notice">Este editor prepara un borrador en tu navegador. No cambia el sitio público hasta que guardes el archivo de configuración en el repositorio.</div>
+<div class="actions"><button class="primary" id="add">+ Agregar foto</button><button id="reload">Restaurar versión publicada</button><button id="import">Importar JSON</button><input type="file" id="file" accept="application/json,.json" hidden></div>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="items"></div>
+<div class="publish"><h2>Publicar los cambios</h2><ol><li>Copiá el contenido actualizado o descargá gallery.json.</li><li>Abrí el editor de GitHub de gallery.json con tu cuenta.</li><li>Reemplazá su contenido por el nuevo JSON y confirmá el commit; Vercel actualizará la web automáticamente.</li></ol><div class="actions"><button class="primary" id="copy">Copiar JSON</button><button id="download">Descargar JSON</button><a class="button" href="https://github.com/MauroEmilianoLopez/RIOAZUL/edit/main/gallery.json" target="_blank" rel="noopener">Abrir editor de GitHub</a><a class="button" href="https://github.com/MauroEmilianoLopez/RIOAZUL/upload/main" target="_blank" rel="noopener">Subir fotos a GitHub</a></div><p style="margin-top:12px;font-size:13px">Si subís fotos al repositorio, usá su ruta relativa (por ejemplo, ./foto-nueva.jpg) o una URL HTTPS pública.</p></div>
+</main>
+<script>
+const list=document.querySelector('#items'), msg=document.querySelector('#message'), storageKey='rioazul-gallery-draft-v1';
+let photos=[], published=[], ready=false;
+const fallback=[{"src":"https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto1.jpg","title":"Piscina y paisaje","alt":"Piscina de Cabañas Río Azul junto al paisaje de Valle Grande"},{"src":"https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto2.jpg","title":"Espacios al aire libre","alt":"Espacio exterior de Cabañas Río Azul"},{"src":"https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto3.jpg","title":"Comodidades","alt":"Baño de las cabañas"},{"src":"https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto4.jpg","title":"El complejo","alt":"Foto 4 de la galería oficial de Cabañas Río Azul"},{"src":"https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto5.jpg","title":"Un rincón para descansar","alt":"Foto 5 de la galería oficial de Cabañas Río Azul"},{"src":"https://images.weserv.nl/?url=www.cabanasrioazul.com.ar%2Fimages%2Fchicas%2Ffoto6.jpg","title":"Río Azul","alt":"Foto 6 de la galería oficial de Cabañas Río Azul"}];
+const clone=value=>JSON.parse(JSON.stringify(value));
+const validSrc=value=>{if(typeof value!=='string'||!value.trim())return false;try{const u=new URL(value,location.href);return u.protocol==='https:'||(u.origin===location.origin&&!value.startsWith('//')&&['http:','file:'].includes(u.protocol));}catch{return false}};
+const validConfig=value=>value&&Array.isArray(value.images)&&value.images.length>0&&value.images.every(p=>p&&typeof p.src==='string'&&typeof p.title==='string'&&typeof p.alt==='string'&&validSrc(p.src));
+const show=(text,bad=false)=>{msg.textContent=text;msg.classList.toggle('error',bad)};
+function saveDraft(){try{localStorage.setItem(storageKey,JSON.stringify({images:photos}));}catch{}}
+function update(){saveDraft();show('Borrador actualizado. Todavía no está publicado.')}
+function field(label,value,placeholder,onChange){const box=document.createElement('div');box.className='field';const lab=document.createElement('label'),input=document.createElement('input');lab.textContent=label;input.value=value;input.placeholder=placeholder;lab.appendChild(input);box.append(lab);input.addEventListener('input',()=>onChange(input.value));return box}
+function makeButton(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.addEventListener('click',action);return b}
+function render(){
+ list.replaceChildren();
+ if(!photos.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Agregá una foto para comenzar.';list.append(empty);return}
+ photos.forEach((photo,i)=>{
+  const card=document.createElement('article');card.className='item';
+  const preview=document.createElement('figure'),img=document.createElement('img'),placeholder=document.createElement('div');
+  placeholder.className='placeholder';placeholder.textContent='Ingresá una URL o ruta de imagen válida';
+  img.alt=photo.alt;img.referrerPolicy='no-referrer';img.loading='lazy';img.hidden=true;
+  img.addEventListener('load',()=>{img.hidden=false;placeholder.hidden=true});
+  img.addEventListener('error',()=>{img.hidden=true;placeholder.hidden=false;placeholder.textContent='No se pudo cargar la imagen'});
+  function previewSrc(){if(validSrc(photo.src)){img.src=photo.src;}else{img.removeAttribute('src');img.hidden=true;placeholder.hidden=false;placeholder.textContent='Ingresá una URL o ruta de imagen válida'}}
+  preview.append(img,placeholder);previewSrc();
+  const fields=document.createElement('div');fields.className='fields';
+  fields.append(field('Imagen (URL o ruta)',photo.src,'https://… o ./foto.jpg',v=>{photo.src=v.trim();previewSrc();update()}));
+  fields.append(field('Título visible',photo.title,'Ej. Piscina y paisaje',v=>{photo.title=v;update()}));
+  fields.append(field('Descripción accesible',photo.alt,'Describe qué aparece en la foto',v=>{photo.alt=v;img.alt=v;update()}));
+  const bar=document.createElement('div');bar.className='itembar';const order=document.createElement('div');order.className='order';
+  function move(by){[photos[i],photos[i+by]]=[photos[i+by],photos[i]];update();render()}
+  order.append(makeButton('↑ Subir',()=>move(-1),i===0),makeButton('↓ Bajar',()=>move(1),i===photos.length-1));
+  const del=makeButton('Quitar',()=>{photos.splice(i,1);update();render()});del.className='delete';
+  bar.append(order,del);fields.append(bar);card.append(preview,fields);list.append(card);
+ });
+}
+function json(){const data={images:photos.map(p=>({src:p.src.trim(),title:p.title.trim(),alt:p.alt.trim()}))};if(!validConfig(data)||data.images.some(p=>!p.title||!p.alt)){show('Completá la URL, el título y la descripción de todas las fotos. Tiene que quedar al menos una foto.',true);return null}return JSON.stringify(data,null,2)+'\n'}
+document.querySelector('#add').onclick=()=>{if(!ready)return;photos.push({src:'',title:'',alt:''});update();render();list.lastElementChild.querySelector('input')?.focus()};
+document.querySelector('#reload').onclick=()=>{if(!ready)return;photos=clone(published);saveDraft();render();show('Se restauró la configuración publicada.')};
+document.querySelector('#import').onclick=()=>document.querySelector('#file').click();
+document.querySelector('#file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!validConfig(data))throw Error();photos=clone(data.images);render();update()}catch{show('El archivo no contiene una galería válida.',true)}e.target.value=''};
+document.querySelector('#copy').onclick=async()=>{const content=json();if(content===null)return;try{await navigator.clipboard.writeText(content);show('JSON copiado. Ahora podés pegarlo en el editor de GitHub.')}catch{show('No se pudo copiar. Usá Descargar JSON.',true)}};
+document.querySelector('#download').onclick=()=>{const content=json();if(content===null)return;const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='gallery.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);show('Archivo preparado para publicar.')};
+(async()=>{
+ try{const response=await fetch('./gallery.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(!validConfig(data))throw Error();published=clone(data.images)}catch{published=clone(fallback);show('No se pudo cargar la configuración online. Se usan las fotos de respaldo.',true)}
+ photos=clone(published);
+ try{const draft=JSON.parse(localStorage.getItem(storageKey));if(draft&&Array.isArray(draft.images)&&draft.images.every(p=>p&&typeof p.src==='string'&&typeof p.title==='string'&&typeof p.alt==='string')){photos=clone(draft.images);show('Borrador recuperado de este navegador.')}}catch{}
+ ready=true;render();
+})();
+</script>
+</body>
+</html>
