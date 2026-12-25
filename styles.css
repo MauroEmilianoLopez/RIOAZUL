@@ -202,8 +202,8 @@ html{scroll-padding-top:70px}
  .amenities-grid article:nth-child(-n+4){border-bottom:1px solid #ffffff38!important}
  .amenities-grid article:nth-child(n+5){border-bottom:0!important}
  .cabins-photo .property-visual{margin-bottom:44px}
- .carousel-slide .property-visual{width:82%;max-height:none;margin-bottom:44px}.carousel-slide .property-subtitle{font-size:16px;padding:8px 6px}
- .carousel-slide:has(.property-visual) figcaption{padding:12px 15px;background:#163b58}
+ .carousel-slide:has(.property-visual){aspect-ratio:auto;height:clamp(255px,78vw,435px);align-items:flex-start}.carousel-slide .property-visual{width:74%;max-height:none;margin:7px auto 0}.carousel-slide .property-subtitle{font-size:15px;padding:8px 6px}
+ .carousel-slide:has(.property-visual) figcaption{padding:10px 15px;background:#163b58;align-items:center}.carousel-slide:has(.property-visual) figcaption span{white-space:nowrap}
  .carousel-slide:has(.property-visual) figcaption strong{font-size:clamp(17px,4.5vw,23px)}
  .location-visual{padding:25px 7%;min-height:350px}
  .location-address-card{padding:22px}
