@@ -164,3 +164,47 @@ html{scroll-padding-top:70px}
 .gallery-sources>a:last-child{color:var(--muted);font-size:13px;line-height:1.5}
 .gallery-sources>a:last-child:hover{text-decoration:underline}
 @media(max-width:750px){.brand-type strong{font-size:32px}.brand-type small{font-size:8px}.hero-overlay{background:linear-gradient(90deg,#062b4ec9,#062b4e47),linear-gradient(0deg,#061d379a 0%,transparent 40%,#061d3750 100%)}.hero-photo{object-position:center center}.photo-caption{padding-right:9px}.cabins-photo{height:auto!important;aspect-ratio:1.08;min-height:270px}.cabins-photo img{height:calc(100% - 53px);width:100%}.property-credit{font-size:12px;padding:11px 13px}.gallery-sources{align-items:flex-start;flex-direction:column;gap:0}}
+
+
+/* Datos confirmados por el complejo */
+.property-visual{width:min(100%,620px);background:#d9ecf7;color:#0b3454;overflow:hidden;border-radius:4px;flex:none}
+.property-crop{position:relative;width:100%;aspect-ratio:469/268;overflow:hidden;background:#d9ecf7}
+.property-crop img,.cabins-photo .property-crop img{display:block;width:100%;height:auto;max-height:none;max-width:none;object-fit:cover;object-position:top;position:absolute;inset:0}
+.property-subtitle{display:block;background:#d9ecf7;color:#0b3454;padding:12px 16px;text-align:center;font:600 clamp(17px,2.2vw,26px)/1.2 var(--serif);letter-spacing:.1px}
+.cabins-photo .property-visual{max-width:min(100%,620px);margin-bottom:52px}
+.carousel-slide:has(.property-visual){display:flex;justify-content:center;align-items:center;background:#163b58}
+.carousel-slide .property-visual{width:min(100%,620px);max-height:calc(100% - 80px)}
+.carousel-slide .property-crop img[src$="rio-azul-ficha.png"]{object-fit:cover;object-position:top;background:transparent}
+.carousel-slide:has(.property-visual) figcaption{padding-top:25px}
+.carousel-thumb.property-thumb{position:relative}.carousel-thumb.property-thumb img[src$="rio-azul-ficha.png"]{object-fit:cover;object-position:top;clip-path:inset(0 0 20% 0)}.carousel-thumb.property-thumb::after{content:"";position:absolute;bottom:0;height:20%;left:0;right:0;background:#d9ecf7}
+.gallery-credit{font-size:13px;line-height:1.5;color:var(--muted);padding-top:18px}
+.amenities-grid{grid-template-columns:repeat(3,1fr)}
+.amenities-grid article{padding:26px 24px!important;border:0!important;border-bottom:1px solid #ffffff38!important;border-right:1px solid #ffffff38!important}
+.amenities-grid article:nth-child(3n){border-right:0!important}
+.amenities-grid article:nth-child(n+4){border-bottom:0!important}
+.amenity-symbol svg{width:32px;height:32px;vertical-align:middle}
+.location-visual{display:grid;place-items:center;overflow:hidden;padding:36px;isolation:isolate}
+.location-visual>img,.location-visual-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.location-visual-overlay{background:linear-gradient(135deg,#082c4b9e,#123b5796)}
+.location-address-card{width:min(100%,340px);background:var(--paper);color:var(--navy);padding:26px 28px;border-radius:12px;box-shadow:0 14px 42px #071f3955;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.address-pin{width:40px;height:40px;border-radius:50%;background:#d8edf9;color:#187eae;display:grid;place-items:center}
+.address-pin svg{width:23px;height:23px}
+.location-address-card strong{font:600 clamp(24px,3vw,31px)/1.15 var(--serif)}
+.location-address-card p{font-size:16px;line-height:1.55;margin:0}
+.location-address-card a{font-size:14px;font-weight:700;color:#116e9f;text-decoration:underline;text-underline-offset:3px}
+.location-address-card small{font-size:12px;line-height:1.5;color:var(--muted)}
+.contact-strip>a{font-weight:600}
+@media(max-width:750px){
+ .amenities-grid{grid-template-columns:repeat(2,1fr)}
+ .amenities-grid article{padding:19px 12px!important;min-height:165px}
+ .amenities-grid article:nth-child(3n){border-right:1px solid #ffffff38!important}
+ .amenities-grid article:nth-child(2n){border-right:0!important}
+ .amenities-grid article:nth-child(-n+4){border-bottom:1px solid #ffffff38!important}
+ .amenities-grid article:nth-child(n+5){border-bottom:0!important}
+ .cabins-photo .property-visual{margin-bottom:44px}
+ .carousel-slide .property-visual{width:82%;max-height:none;margin-bottom:44px}.carousel-slide .property-subtitle{font-size:16px;padding:8px 6px}
+ .carousel-slide:has(.property-visual) figcaption{padding:12px 15px;background:#163b58}
+ .carousel-slide:has(.property-visual) figcaption strong{font-size:clamp(17px,4.5vw,23px)}
+ .location-visual{padding:25px 7%;min-height:350px}
+ .location-address-card{padding:22px}
+}

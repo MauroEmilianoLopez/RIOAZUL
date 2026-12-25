@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b3454">
-  <meta name="description" content="Cinco módulos de cabañas sobre la costa del Río Atuel, en Valle Grande, San Rafael. Conocé Cabañas Río Azul y consultá por WhatsApp.">
-  <title>Cabañas Río Azul — Valle Grande, San Rafael</title>
+  <meta name="description" content="Complejo Río Azul: cabañas de la 6 a la 12 y restaurante sobre la costa del Río Atuel, Valle Grande, San Rafael. Consultá por WhatsApp.">
+  <title>Complejo Río Azul — Valle Grande, San Rafael</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -177,15 +177,59 @@ html{scroll-padding-top:70px}
 .gallery-sources>a:last-child:hover{text-decoration:underline}
 @media(max-width:750px){.brand-type strong{font-size:32px}.brand-type small{font-size:8px}.hero-overlay{background:linear-gradient(90deg,#062b4ec9,#062b4e47),linear-gradient(0deg,#061d379a 0%,transparent 40%,#061d3750 100%)}.hero-photo{object-position:center center}.photo-caption{padding-right:9px}.cabins-photo{height:auto!important;aspect-ratio:1.08;min-height:270px}.cabins-photo img{height:calc(100% - 53px);width:100%}.property-credit{font-size:12px;padding:11px 13px}.gallery-sources{align-items:flex-start;flex-direction:column;gap:0}}
 
+
+/* Datos confirmados por el complejo */
+.property-visual{width:min(100%,620px);background:#d9ecf7;color:#0b3454;overflow:hidden;border-radius:4px;flex:none}
+.property-crop{position:relative;width:100%;aspect-ratio:469/268;overflow:hidden;background:#d9ecf7}
+.property-crop img,.cabins-photo .property-crop img{display:block;width:100%;height:auto;max-height:none;max-width:none;object-fit:cover;object-position:top;position:absolute;inset:0}
+.property-subtitle{display:block;background:#d9ecf7;color:#0b3454;padding:12px 16px;text-align:center;font:600 clamp(17px,2.2vw,26px)/1.2 var(--serif);letter-spacing:.1px}
+.cabins-photo .property-visual{max-width:min(100%,620px);margin-bottom:52px}
+.carousel-slide:has(.property-visual){display:flex;justify-content:center;align-items:center;background:#163b58}
+.carousel-slide .property-visual{width:min(100%,620px);max-height:calc(100% - 80px)}
+.carousel-slide .property-crop img[src$="rio-azul-ficha.png"]{object-fit:cover;object-position:top;background:transparent}
+.carousel-slide:has(.property-visual) figcaption{padding-top:25px}
+.carousel-thumb.property-thumb{position:relative}.carousel-thumb.property-thumb img[src$="rio-azul-ficha.png"]{object-fit:cover;object-position:top;clip-path:inset(0 0 20% 0)}.carousel-thumb.property-thumb::after{content:"";position:absolute;bottom:0;height:20%;left:0;right:0;background:#d9ecf7}
+.gallery-credit{font-size:13px;line-height:1.5;color:var(--muted);padding-top:18px}
+.amenities-grid{grid-template-columns:repeat(3,1fr)}
+.amenities-grid article{padding:26px 24px!important;border:0!important;border-bottom:1px solid #ffffff38!important;border-right:1px solid #ffffff38!important}
+.amenities-grid article:nth-child(3n){border-right:0!important}
+.amenities-grid article:nth-child(n+4){border-bottom:0!important}
+.amenity-symbol svg{width:32px;height:32px;vertical-align:middle}
+.location-visual{display:grid;place-items:center;overflow:hidden;padding:36px;isolation:isolate}
+.location-visual>img,.location-visual-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.location-visual-overlay{background:linear-gradient(135deg,#082c4b9e,#123b5796)}
+.location-address-card{width:min(100%,340px);background:var(--paper);color:var(--navy);padding:26px 28px;border-radius:12px;box-shadow:0 14px 42px #071f3955;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.address-pin{width:40px;height:40px;border-radius:50%;background:#d8edf9;color:#187eae;display:grid;place-items:center}
+.address-pin svg{width:23px;height:23px}
+.location-address-card strong{font:600 clamp(24px,3vw,31px)/1.15 var(--serif)}
+.location-address-card p{font-size:16px;line-height:1.55;margin:0}
+.location-address-card a{font-size:14px;font-weight:700;color:#116e9f;text-decoration:underline;text-underline-offset:3px}
+.location-address-card small{font-size:12px;line-height:1.5;color:var(--muted)}
+.contact-strip>a{font-weight:600}
+@media(max-width:750px){
+ .amenities-grid{grid-template-columns:repeat(2,1fr)}
+ .amenities-grid article{padding:19px 12px!important;min-height:165px}
+ .amenities-grid article:nth-child(3n){border-right:1px solid #ffffff38!important}
+ .amenities-grid article:nth-child(2n){border-right:0!important}
+ .amenities-grid article:nth-child(-n+4){border-bottom:1px solid #ffffff38!important}
+ .amenities-grid article:nth-child(n+5){border-bottom:0!important}
+ .cabins-photo .property-visual{margin-bottom:44px}
+ .carousel-slide .property-visual{width:82%;max-height:none;margin-bottom:44px}.carousel-slide .property-subtitle{font-size:16px;padding:8px 6px}
+ .carousel-slide:has(.property-visual) figcaption{padding:12px 15px;background:#163b58}
+ .carousel-slide:has(.property-visual) figcaption strong{font-size:clamp(17px,4.5vw,23px)}
+ .location-visual{padding:25px 7%;min-height:350px}
+ .location-address-card{padding:22px}
+}
+
 </style>
 </head>
 <body>
   <header class="header">
-    <a class="logo" href="#inicio" aria-label="Cabañas Río Azul, inicio"><span class="brand-type"><strong>Río<span>Azul</span></strong><small>CABAÑAS · VALLE GRANDE</small></span></a>
+    <a class="logo" href="#inicio" aria-label="Complejo Río Azul, inicio"><span class="brand-type"><strong>Río<span>Azul</span></strong><small>COMPLEJO · VALLE GRANDE</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Navegación principal">
       <a href="#el-lugar">El lugar</a><a href="#cabanas">Las cabañas</a><a href="#servicios">Comodidades</a><a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a>
-      <a class="menu-cta" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Caba%C3%B1as%20R%C3%ADo%20Azul" target="_blank" rel="noopener">Consultar <span aria-hidden="true">↗</span></a>
+      <a class="menu-cta" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Complejo%20R%C3%ADo%20Azul" target="_blank" rel="noopener">Consultar <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -196,26 +240,26 @@ html{scroll-padding-top:70px}
       <div class="hero-content">
         <div class="hero-kicker"><span class="kicker-line"></span><span>VALLE GRANDE · SAN RAFAEL</span></div>
         <h1 id="hero-title">El Atuel.<br><em>Tu pausa.</em></h1>
-        <p>Cabañas sobre la costa del río, en el corazón del Cañón del Atuel.</p>
-        <a class="button button-cream" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Caba%C3%B1as%20R%C3%ADo%20Azul" target="_blank" rel="noopener">Consultá tu estadía <span aria-hidden="true">↗</span></a>
+        <p>Cabañas y restaurante junto al río, en el corazón del Cañón del Atuel.</p>
+        <a class="button button-cream" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Complejo%20R%C3%ADo%20Azul" target="_blank" rel="noopener">Consultá tu estadía <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-side-note"><span>RUTA 173</span><i></i><span>KM 33</span></div>
+      <div class="hero-side-note"><span>RUTA 173</span><i></i><span>KM 23,90</span></div>
       <div class="hero-bottom"><span>PAISAJE DE VALLE GRANDE</span><span class="scroll-cue">DESCUBRÍ EL COMPLEJO <b aria-hidden="true">↓</b></span><span>MENDOZA · ARGENTINA</span></div>
-      <div class="hero-count"><strong>05</strong><span>módulos<br>dobles</span></div>
+      
     </section>
 
     <section class="intro section" id="el-lugar">
       <div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>UN LUGAR JUNTO AL RÍO</span></div>
       <div class="intro-grid">
         <h2>La montaña<br>pone el marco.<br><em>El río, el ritmo.</em></h2>
-        <div class="intro-copy"><p>En pleno Cañón del Atuel, Cabañas Río Azul combina paisaje, aire puro y la tranquilidad de estar sobre la costa del río. Un entorno natural para disfrutar Valle Grande a tu manera.</p><a class="arrow-link" href="#cabanas">Conocé las cabañas <span aria-hidden="true">↘</span></a></div>
+        <div class="intro-copy"><p>En pleno Cañón del Atuel, el Complejo Río Azul combina paisaje, aire puro y la tranquilidad de estar sobre la costa del río. Un entorno natural para disfrutar Valle Grande a tu manera.</p><a class="arrow-link" href="#cabanas">Conocé las cabañas <span aria-hidden="true">↘</span></a></div>
       </div>
       <div class="intro-photo-row"><figure class="intro-photo"><img src="./assets/valle-catamaran.png" alt="Embalse de Valle Grande y montañas, con un catamarán" loading="lazy" referrerpolicy="no-referrer"></figure><div class="photo-caption"><span>PAISAJE DE VALLE GRANDE</span><span>Foto: San Rafael Turismo</span></div></div>
     </section>
 
     <section class="cabins section" id="cabanas">
-      <div class="cabins-photo"><img src="./assets/rio-azul-ficha.png" alt="Imagen de Cabañas Río Azul 2 publicada en la ficha turística municipal" loading="lazy" referrerpolicy="no-referrer"><span class="property-credit">Cabañas Río Azul 2 · ficha turística oficial</span></div>
-      <div class="cabins-copy"><div class="section-kicker"><span>02</span><span class="kicker-rule"></span><span>DESCANSO CON ESPACIO PROPIO</span></div><h2>Tu cabaña.<br>Tu manera<br><em>de estar.</em></h2><p class="lead">Cinco módulos dobles, con servicios y acceso independientes. Cada cabaña se distribuye en dos plantas para compartir y descansar con comodidad.</p>
+      <div class="cabins-photo"><div class="property-visual"><div class="property-crop"><img src="./assets/rio-azul-ficha.png" alt="Imagen del Complejo Río Azul publicada en la ficha turística municipal" loading="lazy" decoding="async"></div><div class="property-subtitle">Cabañas y restaurante</div></div><span class="property-credit">Cabañas Río Azul 2 (cabañas de la 6 a la 12)</span></div>
+      <div class="cabins-copy"><div class="section-kicker"><span>02</span><span class="kicker-rule"></span><span>DESCANSO CON ESPACIO PROPIO</span></div><h2>Tu cabaña.<br>Tu manera<br><em>de estar.</em></h2><p class="lead">Cabañas Río Azul 2 (cabañas de la 6 a la 12), con servicios y acceso independientes. Cada cabaña se distribuye en dos plantas para compartir y descansar con comodidad.</p>
         <div class="floor-plan"><div><span class="floor-num">PLANTA BAJA</span><span class="floor-title">Cocina comedor + baño privado</span></div><div><span class="floor-num">PLANTA ALTA</span><span class="floor-title">Dos dormitorios independientes</span></div></div>
         <div class="bedroom-notes"><p><b>01</b> Dormitorio matrimonial con vista al río</p><p><b>02</b> Dormitorio con dos cuchetas dobles y vista a la montaña</p></div>
         <p class="stair-note">Acceso a los dormitorios por escalera caracol.</p>
@@ -229,16 +273,18 @@ html{scroll-padding-top:70px}
         <article><span class="amenity-symbol">⌂</span><span class="amenity-index">01</span><h3>Cocina equipada</h3><p>Cocina, heladera y vajilla para preparar tus comidas.</p></article>
         <article><span class="amenity-symbol">≈</span><span class="amenity-index">02</span><h3>Río y piscina</h3><p>El complejo se ubica sobre la costa del Río Atuel y cuenta con piscina.</p></article>
         <article><span class="amenity-symbol">♨</span><span class="amenity-index">03</span><h3>Parrillas</h3><p>Un espacio al aire libre para compartir la sobremesa.</p></article>
-        <article><span class="amenity-symbol">✳</span><span class="amenity-index">04</span><h3>Para tu comodidad</h3><p>Ropa blanca, mucama diaria y cochera individual.</p></article>
+        <article><span class="amenity-symbol">✳</span><span class="amenity-index">04</span><h3>Para tu comodidad</h3><p>Ropa blanca y cochera individual.</p></article>
+        <article><span class="amenity-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 11a20 20 0 0 1 26 0M7 16a14 14 0 0 1 18 0M11 21a7 7 0 0 1 10 0"/><circle cx="16" cy="26" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="amenity-index">05</span><h3>Wi-Fi</h3><p>Conexión Wi-Fi disponible en el complejo.</p></article>
+        <article><span class="amenity-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 4v9c0 3 2 5 5 5s5-2 5-5V4M11 4v24M25 4c-4 3-6 7-6 13h6M25 4v24"/></svg></span><span class="amenity-index">06</span><h3>Restaurante</h3><p>Disfrutá de una comida sin salir del complejo.</p></article>
       </div>
       <div class="amenity-foot section"><span>BUEN DESCANSO, AIRE LIBRE Y EL RÍO CERCA.</span><span>ASÍ DE SIMPLE.</span></div>
     </section>
 
     <section class="gallery section" id="galeria">
       <div class="gallery-head"><div><div class="section-kicker"><span>04</span><span class="kicker-rule"></span><span>UNA MIRADA AL COMPLEJO</span></div><h2>Un poco de<br><em>Río Azul.</em></h2></div><p>Conocé el complejo y el paisaje de Valle Grande. Descubrí también algunas de las actividades que ofrece el destino.</p></div>
-      <div class="gallery-carousel" id="rio-carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos de Cabañas Río Azul y Valle Grande">
+      <div class="gallery-carousel" id="rio-carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos del Complejo Río Azul y Valle Grande">
         <div class="carousel-stage">
-          <div class="carousel-track" id="carousel-track" tabindex="0" aria-label="Fotos. Usá las flechas del teclado o deslizá."><figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 5"><img src="./assets/rio-azul-ficha.png" alt="Imagen institucional de Cabañas Río Azul 2 publicada en San Rafael Turismo" loading="lazy" decoding="async"><figcaption><strong>Cabañas Río Azul 2 · ficha turística</strong><span>01 / 05</span></figcaption></figure>
+          <div class="carousel-track" id="carousel-track" tabindex="0" aria-label="Fotos. Usá las flechas del teclado o deslizá."><figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 5"><div class="property-visual"><div class="property-crop"><img src="./assets/rio-azul-ficha.png" alt="Imagen del Complejo Río Azul publicada en la ficha turística municipal" loading="lazy" decoding="async"></div><div class="property-subtitle">Cabañas y restaurante</div></div><figcaption><strong>Cabañas Río Azul 2 (cabañas de la 6 a la 12)</strong><span>01 / 05</span></figcaption></figure>
 <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5"><img src="./assets/valle-grande.jpg" alt="Embalse de Valle Grande y formación rocosa El Submarino" loading="lazy" decoding="async"><figcaption><strong>El Submarino · paisaje de Valle Grande</strong><span>02 / 05</span></figcaption></figure>
 <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 5"><img src="./assets/valle-catamaran.png" alt="Catamarán en las aguas de Valle Grande rodeado de montañas" loading="lazy" decoding="async"><figcaption><strong>Catamarán · actividades en el valle</strong><span>03 / 05</span></figcaption></figure>
 <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 5"><img src="./assets/valle-kayak.png" alt="Dos personas en kayak en el embalse de Valle Grande" loading="lazy" decoding="async"><figcaption><strong>Kayak · actividades en el valle</strong><span>04 / 05</span></figcaption></figure>
@@ -252,19 +298,19 @@ html{scroll-padding-top:70px}
         </div>
         <span class="carousel-status" aria-live="polite"></span>
       </div>
-      <div class="gallery-sources"><a class="gallery-link" href="https://sanrafaelturismo.gov.ar/servicio/565-caba-as-r-o-azul-2--2-estrellas-valle-grande" target="_blank" rel="noopener">Ficha turística del complejo <span aria-hidden="true">↗</span></a><a href="https://www.sanrafaelturismo.gov.ar/destino/valle-grande" target="_blank" rel="noopener">Fotos del destino: San Rafael Turismo ↗</a></div>
+      <div class="gallery-sources"><span class="gallery-credit">Imagen institucional: ficha turística municipal</span><a href="https://www.sanrafaelturismo.gov.ar/destino/valle-grande" target="_blank" rel="noopener">Fotos del destino: San Rafael Turismo ↗</a></div>
     </section>
 
     <section class="location" id="ubicacion">
-      <div class="location-copy"><div class="section-kicker light"><span>05</span><span class="kicker-rule"></span><span>EL CAMINO LLEGA HASTA ACÁ</span></div><p class="eyebrow">CAÑÓN DEL ATUEL · VALLE GRANDE</p><h2>Nos encontrás<br>en el km 33.</h2><p class="address">Ruta Provincial 173, km 33<br>Valle Grande · San Rafael, Mendoza</p><a class="button button-outline" href="https://maps.google.com/?q=-34.834059,-68.472239" target="_blank" rel="noopener">Abrir ubicación en Maps <span aria-hidden="true">↗</span></a></div>
-      <div class="map-wrap"><iframe title="Ubicación de Cabañas Río Azul en Valle Grande" src="https://maps.google.com/maps?q=-34.834059,-68.472239&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-label"><span class="map-pin">●</span><span><b>Cabañas Río Azul</b><small>Ruta 173 · Km 33</small></span></div></div>
+      <div class="location-copy"><div class="section-kicker light"><span>05</span><span class="kicker-rule"></span><span>EL CAMINO LLEGA HASTA ACÁ</span></div><p class="eyebrow">CAÑÓN DEL ATUEL · VALLE GRANDE</p><h2>Nos encontrás<br>en el km 23,90.</h2><p class="address">Ruta Provincial 173, km 23,90<br>Valle Grande · San Rafael, Mendoza</p><a class="button button-outline" href="https://wa.me/5492604204781?text=Hola%20Vanina%2C%20%C2%BFme%20pas%C3%A1s%20la%20ubicaci%C3%B3n%20exacta%20del%20Complejo%20R%C3%ADo%20Azul%3F" target="_blank" rel="noopener">Pedí la ubicación exacta <span aria-hidden="true">↗</span></a></div>
+      <div class="map-wrap location-visual"><img src="./assets/valle-grande.jpg" alt="Paisaje de Valle Grande, San Rafael" loading="lazy" decoding="async"><div class="location-visual-overlay"></div><div class="location-address-card"><div class="address-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg></div><strong>Complejo Río Azul</strong><p>Ruta Provincial 173<br>Km 23,90 · Valle Grande</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ruta%20Provincial%20173%2C%20km%2023%2C90%2C%20Valle%20Grande%2C%20San%20Rafael%2C%20Mendoza%2C%20Argentina" target="_blank" rel="noopener">Buscar dirección en Maps ↗</a><small>Te recomendamos confirmar el punto de llegada por WhatsApp.</small></div></div>
     </section>
 
-    <section class="contact section" id="contacto"><p class="section-kicker"><span>06</span><span class="kicker-rule"></span><span>HABLEMOS DE TU PRÓXIMA ESCAPADA</span></p><div class="contact-main"><h2>¿Venís a<br><em>Valle Grande?</em></h2><div><p>Consultá disponibilidad, precios y cualquier detalle de tu estadía directamente con el complejo.</p><a class="button button-dark" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Caba%C3%B1as%20R%C3%ADo%20Azul" target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">↗</span></a></div></div><div class="contact-strip"><span>OTROS TELÉFONOS</span><a href="https://wa.me/5492604481795" target="_blank" rel="noopener">+54 9 260 448-1795</a><a href="https://wa.me/5492604344079" target="_blank" rel="noopener">+54 9 260 434-4079</a><a href="https://wa.me/5492604204637" target="_blank" rel="noopener">+54 9 260 420-4637</a><a href="mailto:cabanasrioazul@gmail.com">cabanasrioazul@gmail.com</a><a href="https://www.instagram.com/rioazulvallegrande/" target="_blank" rel="noopener" aria-label="Instagram de Cabañas Río Azul">Instagram @rioazulvallegrande</a></div></section>
+    <section class="contact section" id="contacto"><p class="section-kicker"><span>06</span><span class="kicker-rule"></span><span>HABLEMOS DE TU PRÓXIMA ESCAPADA</span></p><div class="contact-main"><h2>¿Venís a<br><em>Valle Grande?</em></h2><div><p>Consultá disponibilidad, precios y cualquier detalle de tu estadía directamente con el complejo.</p><a class="button button-dark" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Complejo%20R%C3%ADo%20Azul" target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">↗</span></a></div></div><div class="contact-strip"><span>CONTACTO DIRECTO</span><a href="https://wa.me/5492604204781" target="_blank" rel="noopener">+54 9 2604 20-4781</a><a href="mailto:cabanasrioazul@gmail.com">cabanasrioazul@gmail.com</a><a href="https://www.instagram.com/rioazulvallegrande/" target="_blank" rel="noopener" aria-label="Instagram del Complejo Río Azul">Instagram @rioazulvallegrande</a></div></section>
   </main>
 
-  <footer class="footer"><a class="footer-logo" href="#inicio"><span class="brand-type"><strong>Río<span>Azul</span></strong><small>CABAÑAS · VALLE GRANDE</small></span></a><p>Ruta 173 km 33 · Valle Grande<br>San Rafael, Mendoza</p><span>© <span id="year"></span> Cabañas Río Azul</span></footer>
-  <a class="whatsapp-float" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Caba%C3%B1as%20R%C3%ADo%20Azul" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 .1-.8-.2-1.1-.3a8.2 8.2 0 0 1-2.4-2.1c-.2-.3 0-.5.2-.7l.4-.5c.1-.2.2-.4.3-.6s0-.4 0-.5l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.3 1 2.7 1.2 2.9a11 11 0 0 0 4.2 3.7c.6.3 1 .5 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.7-.7 1.9-1.3s.2-1.1.2-1.3-.2-.3-.5-.5Z"/></svg><span>WhatsApp</span></a>
+  <footer class="footer"><a class="footer-logo" href="#inicio"><span class="brand-type"><strong>Río<span>Azul</span></strong><small>COMPLEJO · VALLE GRANDE</small></span></a><p>Ruta 173 km 23,90 · Valle Grande<br>San Rafael, Mendoza</p><span>© <span id="year"></span> Complejo Río Azul</span></footer>
+  <a class="whatsapp-float" href="https://wa.me/5492604204781?text=Hola%2C%20quiero%20consultar%20por%20Complejo%20R%C3%ADo%20Azul" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 .1-.8-.2-1.1-.3a8.2 8.2 0 0 1-2.4-2.1c-.2-.3 0-.5.2-.7l.4-.5c.1-.2.2-.4.3-.6s0-.4 0-.5l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.3 1 2.7 1.2 2.9a11 11 0 0 0 4.2 3.7c.6.3 1 .5 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.7-.7 1.9-1.3s.2-1.1.2-1.3-.2-.3-.5-.5Z"/></svg><span>WhatsApp</span></a>
   <script>
 const toggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('#menu');
@@ -330,12 +376,25 @@ document.querySelector('#year').textContent = new Date().getFullYear();
       const position = document.createElement('span');
       position.textContent = number(i + 1) + ' / ' + number(images.length);
       caption.append(title, position);
-      slide.append(imageElement(item, false), caption);
+      if (new URL(item.src, location.href).pathname.endsWith('/rio-azul-ficha.png')) {
+        const visual = document.createElement('div');
+        visual.className = 'property-visual';
+        const crop = document.createElement('div');
+        crop.className = 'property-crop';
+        crop.append(imageElement(item, false));
+        const label = document.createElement('div');
+        label.className = 'property-subtitle';
+        label.textContent = 'Cabañas y restaurante';
+        visual.append(crop, label);
+        slide.classList.add('property-slide');
+        slide.append(visual, caption);
+      } else slide.append(imageElement(item, false), caption);
       track.append(slide);
       const thumbnail = document.createElement('button');
       thumbnail.className = 'carousel-thumb';
       thumbnail.type = 'button';
       thumbnail.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ': ' + item.title);
+      if (new URL(item.src, location.href).pathname.endsWith('/rio-azul-ficha.png')) thumbnail.classList.add('property-thumb');
       thumbnail.append(imageElement(item, true));
       thumbnail.addEventListener('click', () => { pause(); go(i); });
       thumbRow.append(thumbnail);
